@@ -220,6 +220,7 @@ p {
 
 .totals dd {
   margin: 0;
+  text-align: right;
 }
 
 .totals-final {

@@ -97,7 +97,11 @@ function CheckoutScreen({ total, online, onBack, onPlaceOrder }: Props) {
           Your name
           <input
             value={customerName}
-            onChange={(e) => setCustomerName(e.target.value)}
+            onChange={(e) => {
+              setCustomerName(e.target.value)
+              // the customer is fixing the form, so the old error no longer applies
+              setFormError('')
+            }}
             autoComplete="name"
           />
         </label>
@@ -108,7 +112,11 @@ function CheckoutScreen({ total, online, onBack, onPlaceOrder }: Props) {
           <input
             type="tel"
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            onChange={(e) => {
+              setPhone(e.target.value)
+              // the customer is fixing the form, so the old error no longer applies
+              setFormError('')
+            }}
             autoComplete="tel"
             placeholder="0712 345 678"
           />
@@ -118,7 +126,11 @@ function CheckoutScreen({ total, online, onBack, onPlaceOrder }: Props) {
           Delivery landmark
           <input
             value={landmark}
-            onChange={(e) => setLandmark(e.target.value)}
+            onChange={(e) => {
+              setLandmark(e.target.value)
+              // the customer is fixing the form, so the old error no longer applies
+              setFormError('')
+            }}
             placeholder="Building, street, what is nearby"
           />
         </label>
