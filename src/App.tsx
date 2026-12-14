@@ -1,15 +1,26 @@
 import { useEffect, useState } from 'react'
-import type { Basket, Screen } from './types'
+import type { Basket, Order, Screen } from './types'
 import { products } from './products'
-import { addOne, countItems, loadBasket, removeOne, saveBasket } from './basket'
+import {
+  DELIVERY_FEE,
+  addOne,
+  countItems,
+  loadBasket,
+  removeOne,
+  saveBasket,
+  subtotal,
+} from './basket'
 import ShopScreen from './components/ShopScreen'
 import BasketScreen from './components/BasketScreen'
+import CheckoutScreen from './components/CheckoutScreen'
+import OrderScreen from './components/OrderScreen'
 import BottomNav from './components/BottomNav'
 
 function App() {
   const [screen, setScreen] = useState<Screen>('shop')
   // loadBasket runs once, on the first render
   const [basket, setBasket] = useState<Basket>(loadBasket)
+  const [order, setOrder] = useState<Order | null>(null)
 
   // Save after every change, so nothing is lost if the phone kills the app.
   useEffect(() => {
@@ -18,6 +29,16 @@ function App() {
 
   const handleAdd = (productId: number) => setBasket(addOne(basket, productId))
   const handleRemove = (productId: number) => setBasket(removeOne(basket, productId))
+
+  const total = subtotal(basket, products) + DELIVERY_FEE
+
+  function handlePlaceOrder(details: Omit<Order, 'number' | 'total'>) {
+    // A made-up order number. A real server would create it.
+    const number = `SF-${String(Date.now()).slice(-5)}`
+    setOrder({ ...details, number, total })
+    setBasket({})
+    setScreen('order')
+  }
 
   return (
     <div className="app">
@@ -44,8 +65,16 @@ function App() {
             onCheckout={() => setScreen('checkout')}
           />
         )}
-        {screen === 'checkout' && <p>Checkout comes next.</p>}
-        {screen === 'order' && <p>No order yet.</p>}
+        {screen === 'checkout' && (
+          <CheckoutScreen
+            total={total}
+            onBack={() => setScreen('basket')}
+            onPlaceOrder={handlePlaceOrder}
+          />
+        )}
+        {screen === 'order' && (
+          <OrderScreen order={order} onGoToShop={() => setScreen('shop')} />
+        )}
       </main>
 
       <BottomNav current={screen} basketCount={countItems(basket)} onChange={setScreen} />

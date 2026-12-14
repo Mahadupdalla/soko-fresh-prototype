@@ -262,3 +262,96 @@ p {
   border-top-color: var(--primary);
   color: var(--primary);
 }
+
+/* ---------- checkout form ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #7d8580;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  /* 16px or more stops iPhones zooming in when the field is tapped */
+  font: inherit;
+  font-size: 1rem;
+}
+
+.location-box {
+  padding: 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+.location-box p {
+  margin: 0.5rem 0 0;
+}
+
+.location-found {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.form-error {
+  margin: 0;
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* ---------- order status ---------- */
+
+.steps {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  color: var(--muted);
+  counter-increment: step;
+}
+
+/* the numbered circle in front of each step */
+.step::before {
+  content: counter(step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.step-done {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.step-done::before {
+  content: '✓';
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
