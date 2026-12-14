@@ -5,6 +5,7 @@ import { formatKES } from '../basket'
 
 interface Props {
   total: number
+  online: boolean
   onBack: () => void
   onPlaceOrder: (details: {
     customerName: string
@@ -23,7 +24,7 @@ type LocationState =
 // Kenyan mobile numbers: 07xx or 01xx followed by 6 more digits (10 in total).
 const KENYAN_MOBILE = /^0[17]\d{8}$/
 
-function CheckoutScreen({ total, onBack, onPlaceOrder }: Props) {
+function CheckoutScreen({ total, online, onBack, onPlaceOrder }: Props) {
   const [customerName, setCustomerName] = useState('')
   const [phone, setPhone] = useState('')
   const [landmark, setLandmark] = useState('')
@@ -153,9 +154,13 @@ function CheckoutScreen({ total, onBack, onPlaceOrder }: Props) {
           </p>
         )}
 
-        <button type="submit" className="button button-wide">
+        {/* An order cannot be sent without a connection, so say so instead of failing. */}
+        <button type="submit" className="button button-wide" disabled={!online}>
           Place order: {formatKES(total)}
         </button>
+        {!online && (
+          <p className="hint">You are offline. Your details stay here until you are back online.</p>
+        )}
         <button type="button" className="button button-outline button-wide" onClick={onBack}>
           Back to basket
         </button>

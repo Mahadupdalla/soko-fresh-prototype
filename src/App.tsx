@@ -15,12 +15,14 @@ import BasketScreen from './components/BasketScreen'
 import CheckoutScreen from './components/CheckoutScreen'
 import OrderScreen from './components/OrderScreen'
 import BottomNav from './components/BottomNav'
+import { useOnline } from './hooks/useOnline'
 
 function App() {
   const [screen, setScreen] = useState<Screen>('shop')
   // loadBasket runs once, on the first render
   const [basket, setBasket] = useState<Basket>(loadBasket)
   const [order, setOrder] = useState<Order | null>(null)
+  const online = useOnline()
 
   // Save after every change, so nothing is lost if the phone kills the app.
   useEffect(() => {
@@ -46,6 +48,14 @@ function App() {
         <h1>Soko Fresh</h1>
       </header>
 
+      {/* Shown as soon as the network is lost, and removed when it is back. */}
+      {!online && (
+        <p className="offline-banner" role="status">
+          You are offline. You can still fill your basket. Placing an order needs
+          a connection.
+        </p>
+      )}
+
       <main className="app-main">
         {screen === 'shop' && (
           <ShopScreen
@@ -68,6 +78,7 @@ function App() {
         {screen === 'checkout' && (
           <CheckoutScreen
             total={total}
+            online={online}
             onBack={() => setScreen('basket')}
             onPlaceOrder={handlePlaceOrder}
           />

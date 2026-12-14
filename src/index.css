@@ -355,3 +355,13 @@ input {
   background: var(--primary);
   color: var(--on-primary);
 }
+
+/* ---------- offline message ---------- */
+
+.offline-banner {
+  margin: 0;
+  padding: 0.625rem 1rem;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font-weight: 600;
+}
